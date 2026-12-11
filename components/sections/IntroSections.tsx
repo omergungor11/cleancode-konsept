@@ -156,6 +156,26 @@ export default function IntroSections() {
   const activeProgress = useTransform(scrollYProgress, [0, 1], [0, benefits.length - 1]);
   const [activeBenefit, setActiveBenefit] = useState(0);
   const [activeAboutLine, setActiveAboutLine] = useState(0);
+  const heroSequence = {
+    hidden: {},
+    visible: {
+      transition: {
+        delayChildren: reducedMotion ? 0 : 0.06,
+        staggerChildren: reducedMotion ? 0 : 0.13,
+      },
+    },
+  };
+  const heroItem = {
+    hidden: { opacity: 0, y: 24 },
+    visible: {
+      opacity: 1,
+      y: 0,
+      transition: {
+        duration: reducedMotion ? 0 : 0.78,
+        ease: [0.22, 1, 0.36, 1] as const,
+      },
+    },
+  };
 
   useMotionValueEvent(aboutProgress, "change", (value) => {
     setActiveAboutLine(Math.min(aboutLines.length - 1, Math.max(0, Math.floor(value * aboutLines.length))));
@@ -173,11 +193,11 @@ export default function IntroSections() {
         <div className={styles.heroGrain} aria-hidden="true" />
         <motion.div
           className={styles.heroContent}
-          initial={reducedMotion ? false : { opacity: 0, y: 28 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: reducedMotion ? 0 : 0.9, ease: [0.22, 1, 0.36, 1] }}
+          variants={heroSequence}
+          initial={reducedMotion ? false : "hidden"}
+          animate="visible"
         >
-          <h1 id="hero-title">
+          <motion.h1 id="hero-title" variants={heroItem}>
             <span className={styles.desktopTitle}>
               Your Digital Execution Partner
               <br /> for Strategy, Design &amp; Technology
@@ -185,8 +205,8 @@ export default function IntroSections() {
             <span className={styles.mobileTitle}>
               Your Digital<br />Execution Partner<br />for Strategy, Design<br />&amp; Technology
             </span>
-          </h1>
-          <p>
+          </motion.h1>
+          <motion.p variants={heroItem}>
             <span className={styles.desktopBody}>
               We partner with agencies, brands, and organizations worldwide to deliver scalable
               websites, digital platforms, and ongoing technical support through white-label,
@@ -200,15 +220,15 @@ export default function IntroSections() {
               white-label, project-based, and long-term<br />
               delivery partnerships.
             </span>
-          </p>
-          <div className={styles.heroActions}>
+          </motion.p>
+          <motion.div className={styles.heroActions} variants={heroItem}>
             <a className={styles.primaryButton} href="#contact">
               Book a Partnership Call
             </a>
             <a className={styles.secondaryButton} href="#collaboration">
               Explore Partnership Models
             </a>
-          </div>
+          </motion.div>
         </motion.div>
       </section>
 
@@ -266,9 +286,9 @@ export default function IntroSections() {
           <motion.article
             className={styles.benefitCard}
             key={activeBenefit}
-            initial={reducedMotion ? false : { opacity: 0, y: 22, scale: 0.98 }}
-            animate={{ opacity: 1, y: 0, scale: 1 }}
-            transition={{ duration: reducedMotion ? 0 : 0.42, ease: [0.22, 1, 0.36, 1] }}
+            initial={reducedMotion ? false : { opacity: 0, y: 34, scale: 0.95, rotateX: 3 }}
+            animate={{ opacity: 1, y: 0, scale: 1, rotateX: 0 }}
+            transition={{ duration: reducedMotion ? 0 : 0.58, ease: [0.22, 1, 0.36, 1] }}
             aria-live="polite"
           >
             <div className={styles.benefitTopline}>

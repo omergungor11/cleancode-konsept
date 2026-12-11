@@ -299,17 +299,6 @@ const faqItems = [
   },
 ] as const;
 
-const locations = [
-  { name: "USA", x: 18, y: 37 },
-  { name: "Canada", x: 22, y: 23 },
-  { name: "Brazil", x: 33, y: 68 },
-  { name: "United Kingdom", x: 48, y: 29 },
-  { name: "Germany", x: 51, y: 31 },
-  { name: "Kosovo", x: 54, y: 37 },
-  { name: "Thailand", x: 72, y: 55 },
-  { name: "Australia", x: 84, y: 76 },
-] as const;
-
 function AnimatedStat({ amount, suffix, label }: { amount: number; suffix: string; label: string }) {
   const [value, setValue] = useState(0);
   const [started, setStarted] = useState(false);
@@ -360,13 +349,63 @@ export default function ClosingSections() {
   const dragged = useRef(false);
   const [faqCount, setFaqCount] = useState(6);
   const [openFaq, setOpenFaq] = useState<number | null>(null);
+  const [activeCountry, setActiveCountry] = useState(0);
   const [mapOffset, setMapOffset] = useState({ x: 0, y: 0 });
-  const mapStart = useRef<{ x: number; y: number; offsetX: number; offsetY: number } | null>(null);
+  const mapStart = useRef<{ x: number; y: number; offsetX: number; offsetY: number; activeIndex: number } | null>(null);
+
+  useEffect(() => {
+    const targets = Array.from(document.querySelectorAll<HTMLElement>(`.${styles.reveal}`));
+    const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+    if (reducedMotion || !("IntersectionObserver" in window)) {
+      targets.forEach((target) => target.classList.add(styles.visible));
+      return;
+    }
+
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add(styles.visible);
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.12, rootMargin: "0px 0px -4% 0px" });
+
+    targets.forEach((target) => observer.observe(target));
+    return () => observer.disconnect();
+  }, []);
+
+  useEffect(() => {
+    let frame = 0;
+    const updateFromScroll = () => {
+      frame = 0;
+      if (mapStart.current) return;
+      const section = document.getElementById("partners-map");
+      if (!section) return;
+      const rect = section.getBoundingClientRect();
+      const progress = Math.max(0, Math.min(1, (window.innerHeight - rect.top) / (window.innerHeight + rect.height)));
+      const next = Math.round(progress * (countries.length - 1));
+      setActiveCountry((current) => current === next ? current : next);
+    };
+    const schedule = () => {
+      if (!frame) frame = window.requestAnimationFrame(updateFromScroll);
+    };
+
+    schedule();
+    window.addEventListener("scroll", schedule, { passive: true });
+    window.addEventListener("resize", schedule);
+    return () => {
+      window.removeEventListener("scroll", schedule);
+      window.removeEventListener("resize", schedule);
+      if (frame) window.cancelAnimationFrame(frame);
+    };
+  }, []);
 
   const handleRailDown = (event: ReactPointerEvent<HTMLDivElement>) => {
     if (event.button !== 0 || !railRef.current) return;
     dragStart.current = { x: event.clientX, left: railRef.current.scrollLeft };
     dragged.current = false;
+    railRef.current.classList.add(styles.dragging);
     railRef.current.setPointerCapture(event.pointerId);
   };
 
@@ -382,11 +421,18 @@ export default function ClosingSections() {
 
   const handleRailEnd = () => {
     dragStart.current = null;
+    railRef.current?.classList.remove(styles.dragging);
   };
 
   const handleMapDown = (event: ReactPointerEvent<HTMLDivElement>) => {
     if (event.button !== 0) return;
-    mapStart.current = { x: event.clientX, y: event.clientY, offsetX: mapOffset.x, offsetY: mapOffset.y };
+    const sectionBounds = event.currentTarget.getBoundingClientRect();
+    const countryTarget = (event.target as HTMLElement).closest<HTMLElement>("[data-country-index]");
+    const countryIndex = countryTarget
+      ? Number(countryTarget.dataset.countryIndex)
+      : Math.round(((event.clientX - sectionBounds.left) / sectionBounds.width) * (countries.length - 1));
+    mapStart.current = { x: event.clientX, y: event.clientY, offsetX: mapOffset.x, offsetY: mapOffset.y, activeIndex: countryIndex };
+    setActiveCountry(countryIndex);
     event.currentTarget.setPointerCapture(event.pointerId);
   };
 
@@ -395,6 +441,8 @@ export default function ClosingSections() {
     const x = mapStart.current.offsetX + (event.clientX - mapStart.current.x) * 0.22;
     const y = mapStart.current.offsetY + (event.clientY - mapStart.current.y) * 0.22;
     setMapOffset({ x: Math.max(-36, Math.min(36, x)), y: Math.max(-22, Math.min(22, y)) });
+    const indexShift = Math.round((event.clientX - mapStart.current.x - (event.clientY - mapStart.current.y) * 0.3) / 40);
+    setActiveCountry(Math.max(0, Math.min(countries.length - 1, mapStart.current.activeIndex + indexShift)));
   };
 
   const handleMapEnd = () => {
@@ -411,21 +459,21 @@ export default function ClosingSections() {
             <p>Whether you’re an agency, an independent consultant, or a growing digital team, we adapt to your workflow while maintaining the same standard of delivery.</p>
           </div>
           <div className={styles.audienceGrid}>
-            <article className={styles.audienceCard}>
+            <article className={`${styles.audienceCard} ${styles.reveal}`}>
               <span className={styles.cardNumber}>01</span>
               <div className={styles.audienceArt}><Image src="/img/icons/digital-team-shape-1.svg" alt="" width={240} height={200} /></div>
               <div className={styles.audienceTags}><span>White-Label Delivery</span><i /> <span>Overflow Support</span><i /> <span>Long-Term Collaboration</span></div>
               <h3>Design &amp; Creative Agencies</h3>
               <p>You lead the relationship and creative direction. We integrate behind your brand to provide scalable digital delivery.</p>
             </article>
-            <article className={styles.audienceCard}>
+            <article className={`${styles.audienceCard} ${styles.reveal}`}>
               <span className={styles.cardNumber}>02</span>
               <div className={styles.audienceArt}><Image src="/img/icons/digital-team-shape-2.svg" alt="" width={240} height={200} /></div>
               <div className={styles.audienceTags}><span>Technical Delivery</span><i /> <span>Extended Capability</span><i /> <span>Flexible Support</span></div>
               <h3>Independent Designers &amp; Consultants</h3>
               <p>You shape the strategy and vision. We provide the technical depth and delivery support needed to execute with confidence.</p>
             </article>
-            <article className={styles.audienceCard}>
+            <article className={`${styles.audienceCard} ${styles.reveal}`}>
               <span className={styles.cardNumber}>03</span>
               <div className={styles.audienceArt}><Image src="/img/icons/digital-team-shape-3.svg" alt="" width={240} height={200} /></div>
               <div className={styles.audienceTags}><span>Digital Delivery</span><i /> <span>Technical Scaling</span><i /> <span>Long-Term Partnership</span></div>
@@ -471,7 +519,7 @@ export default function ClosingSections() {
           aria-label="Selected project cards. Drag to browse."
         >
           {projects.map((project, index) => (
-            <a className={styles.projectCard} key={project.name} href={project.url} target="_blank" rel="noreferrer">
+            <a className={`${styles.projectCard} ${styles.reveal}`} key={project.name} href={project.url} target="_blank" rel="noreferrer">
               <div className={styles.projectImage}>
                 <Image src={`/img/pics/${project.image}`} alt={`${project.name} project`} fill sizes="(max-width: 700px) 82vw, (max-width: 1100px) 52vw, 38vw" priority={index < 2} />
                 <span className={styles.projectArrow} aria-hidden="true">↗</span>
@@ -491,13 +539,13 @@ export default function ClosingSections() {
       </section>
 
       <section className={styles.caseStudy} id="case-study">
-        <div className={styles.caseImage}>
+        <div className={`${styles.caseImage} ${styles.reveal}`}>
           <Image src="/img/pics/case-mikkena.webp" alt="Clleancode team collaborating in a shared workspace" fill sizes="(max-width: 760px) 100vw, 52vw" />
           <div className={styles.imageWash} />
           <span className={styles.caseLogo}>mikkena</span>
           <a href="https://mikkena.com/" target="_blank" rel="noreferrer" className={styles.imageLink} aria-label="Visit the Mikkena website">↗</a>
         </div>
-        <div className={styles.caseCopy}>
+        <div className={`${styles.caseCopy} ${styles.reveal}`}>
           <span className={styles.kicker}>WEBSITE DEVELOPMENT</span>
           <h2><span>Mikkena</span> A collaboration beyond launch.</h2>
           <p className={styles.caseLead}>A marketing website developed and expanded through a multi-year collaboration, evolving alongside the brand’s needs.</p>
@@ -516,13 +564,15 @@ export default function ClosingSections() {
             <h2 id="technologies-heading">The Right Technology<br />for Every Project</h2>
             <p>We select technologies based on project goals, scalability, maintainability, and long-term business value—not short-term trends.</p>
           </div>
-          <div className={styles.techGrid} aria-label="Technology logos">
-            {technologies.map(([name, file]) => (
-              <div className={styles.techTile} key={name}>
-                <Image src={`/img/tech/${file}`} alt={name} width={50} height={50} />
-                <span>{name}</span>
-              </div>
-            ))}
+          <div className={styles.techMarquee} role="region" aria-label="Technology logos">
+            <div className={styles.techTrack}>
+              {[...technologies, ...technologies].map(([name, file], index) => (
+                <div className={styles.techTile} key={`${name}-${index}`} aria-hidden={index >= technologies.length}>
+                  <Image src={`/img/tech/${file}`} alt={index >= technologies.length ? "" : name} width={50} height={50} />
+                  <span>{name}</span>
+                </div>
+              ))}
+            </div>
           </div>
         </div>
       </section>
@@ -539,7 +589,7 @@ export default function ClosingSections() {
           </div>
           <div className={styles.statsGrid}>
             {stats.map((item) => (
-              <div className={styles.statCell} key={item.label}>
+              <div className={`${styles.statCell} ${styles.reveal}`} key={item.label}>
                 <AnimatedStat amount={item.amount} suffix={item.suffix} label={item.label} />
                 <p>{item.detail}</p>
               </div>
@@ -569,41 +619,47 @@ export default function ClosingSections() {
             onPointerMove={handleMapMove}
             onPointerUp={handleMapEnd}
             onPointerCancel={handleMapEnd}
+            onKeyDown={(event) => {
+              if (event.key === "ArrowRight" || event.key === "ArrowDown") {
+                event.preventDefault();
+                setActiveCountry((index) => Math.min(countries.length - 1, index + 1));
+              } else if (event.key === "ArrowLeft" || event.key === "ArrowUp") {
+                event.preventDefault();
+                setActiveCountry((index) => Math.max(0, index - 1));
+              } else if (event.key === "Home") {
+                setActiveCountry(0);
+              } else if (event.key === "End") {
+                setActiveCountry(countries.length - 1);
+              }
+            }}
             role="group"
             aria-label="Interactive map of partner locations. Drag to explore."
+            tabIndex={0}
           >
             <div className={styles.mapGraphic} style={{ transform: `translate(${mapOffset.x}px, ${mapOffset.y}px)` }}>
-              <svg className={styles.worldMap} viewBox="0 0 1000 500" aria-hidden="true">
-                <defs>
-                  <pattern id="map-dots" width="14" height="14" patternUnits="userSpaceOnUse">
-                    <circle cx="3" cy="3" r="2.1" fill="currentColor" />
-                  </pattern>
-                  <clipPath id="land-mass">
-                    <path d="M72 116 102 75 154 56 199 68 218 91 266 95 284 124 272 147 290 164 277 185 252 190 231 217 202 220 184 201 158 204 142 184 119 183 105 166 83 163 70 141Z" />
-                    <path d="M229 228 262 223 282 241 278 272 295 301 283 335 269 363 248 391 235 374 230 341 215 312 216 277 202 252Z" />
-                    <path d="M397 107 425 93 449 99 461 119 480 128 471 145 448 146 434 163 412 152 394 137Z" />
-                    <path d="M411 170 444 152 474 166 490 198 484 229 466 246 459 278 439 301 419 283 411 251 393 225 395 196Z" />
-                    <path d="M477 102 518 72 576 65 610 78 658 71 690 91 728 90 760 112 795 107 822 128 868 135 894 162 874 181 838 174 816 198 784 190 761 210 739 201 713 220 681 208 663 229 634 214 609 222 585 204 560 210 540 189 512 189 494 164 469 154Z" />
-                    <path d="M710 231 747 220 777 236 795 262 786 289 765 303 745 292 726 270 707 260Z" />
-                    <path d="M804 315 837 302 871 315 899 340 892 366 866 378 840 364 813 347Z" />
-                    <path d="M923 231 942 220 953 235 948 251 932 256Z" />
-                  </clipPath>
-                </defs>
-                <rect width="1000" height="500" fill="url(#map-dots)" clipPath="url(#land-mass)" />
-              </svg>
-              <div className={styles.mapMarkers}>
-                {locations.map((location) => (
-                  <span key={location.name} className={styles.mapMarker} style={{ left: `${location.x}%`, top: `${location.y}%` }} title={location.name}>
-                    <i />
-                  </span>
-                ))}
-              </div>
+              <ul className={styles.countryList} aria-label="Countries served">
+                {countries.map((country, index) => {
+                  const distance = Math.abs(index - activeCountry);
+                  const countryClass = distance === 0 ? styles.countryActive : distance <= 2 ? styles.countryTrail : "";
+                  return (
+                    <li
+                      key={country}
+                      className={`${styles.countryItem} ${countryClass}`}
+                      data-country-index={index}
+                      aria-current={distance === 0 ? "true" : undefined}
+                    >
+                      {country}{index < countries.length - 1 ? "," : ""}
+                    </li>
+                  );
+                })}
+              </ul>
             </div>
-            <span className={styles.mapHint}>DRAG TO EXPLORE</span>
+            <div className={styles.mapFooter}>
+              <span>23 COUNTRIES · 5 CONTINENTS</span>
+              <span>COLLABORATION ACROSS BORDERS</span>
+              <span className={styles.mapHint}>DRAG TO EXPLORE</span>
+            </div>
           </div>
-          <ul className={styles.countryList} aria-label="Countries served">
-            {countries.map((country) => <li key={country}><span />{country}</li>)}
-          </ul>
         </div>
       </section>
 
@@ -631,8 +687,8 @@ export default function ClosingSections() {
                       <i aria-hidden="true">{isOpen ? "−" : "+"}</i>
                     </button>
                   </h3>
-                  <div className={styles.faqPanel} id={`faq-panel-${number}`} role="region" aria-labelledby={`faq-trigger-${number}`} hidden={!isOpen}>
-                    <p>{item.answer}</p>
+                  <div className={styles.faqPanel} id={`faq-panel-${number}`} role="region" aria-labelledby={`faq-trigger-${number}`} aria-hidden={!isOpen}>
+                    <div className={styles.faqPanelInner}><p>{item.answer}</p></div>
                   </div>
                 </div>
               );
@@ -650,7 +706,7 @@ export default function ClosingSections() {
       </section>
 
       <section className={styles.contact} id="contact">
-        <div className={styles.contactInner}>
+        <div className={`${styles.contactInner} ${styles.reveal}`}>
           <span className={styles.kicker}>YOUR NEXT PROJECT STARTS HERE</span>
           <h2 id="banner-heading">Let’s Build<br />Better Together</h2>
           <p>Extend your delivery capacity with dependable technical expertise, seamless white-label collaboration, and a team built for long-term partnerships.</p>
@@ -661,23 +717,23 @@ export default function ClosingSections() {
 
       <footer className={styles.footer} id="footer">
         <div className={styles.footerMain}>
-          <div className={styles.footerBrand}>
+          <div className={`${styles.footerBrand} ${styles.reveal}`}>
             <a href="#top" className={styles.footerLogo}>clleancode.</a>
             <p>Helping agencies and product teams scale digital delivery through dependable design, engineering, and long-term technical collaboration.</p>
           </div>
-          <div className={styles.footerColumn}>
+          <div className={`${styles.footerColumn} ${styles.reveal}`}>
             <h2>Contact</h2>
             <a href="tel:+38344419109">+383 44 419 109</a>
             <a href="mailto:info@clleancode.com">info@clleancode.com</a>
           </div>
-          <div className={styles.footerColumn}>
+          <div className={`${styles.footerColumn} ${styles.reveal}`}>
             <h2>Company</h2>
             <a href="#about">About</a>
             <a href="#partnership">Why partner with us</a>
             <a href="#capabilities">Capabilities</a>
             <a href="#featured-work">Featured Work</a>
           </div>
-          <div className={styles.footerColumn}>
+          <div className={`${styles.footerColumn} ${styles.reveal}`}>
             <h2>Resources</h2>
             <a href="#work">How we work</a>
             <a href="#collaboration">Collaboration models</a>

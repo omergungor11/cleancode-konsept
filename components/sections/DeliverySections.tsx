@@ -1,6 +1,6 @@
 "use client";
 
-import { type PointerEvent as ReactPointerEvent, useEffect, useRef, useState } from "react";
+import { type CSSProperties, type PointerEvent as ReactPointerEvent, useEffect, useRef, useState } from "react";
 import styles from "./DeliverySections.module.css";
 
 const processSteps = [
@@ -88,7 +88,7 @@ function useScrollStage(count: number, heightFactor: number) {
       frame = requestAnimationFrame(() => {
         const range = Math.max(1, track.offsetHeight - window.innerHeight);
         const traversed = Math.max(0, Math.min(range, -track.getBoundingClientRect().top));
-        const next = Math.min(count - 1, Math.floor((traversed / range) * count));
+        const next = Math.round((traversed / range) * (count - 1));
         setActive((current) => (current === next ? current : next));
       });
     };
@@ -117,11 +117,12 @@ function useScrollStage(count: number, heightFactor: number) {
 
 export default function DeliverySections() {
   const processRailRef = useRef<HTMLDivElement>(null);
-  const processDrag = useRef<{ x: number; left: number; moved: boolean } | null>(null);
+  const processDrag = useRef<{ x: number; left: number; moved: boolean; pointerId: number; captureTarget: HTMLElement } | null>(null);
+  const suppressProcessClick = useRef(false);
+  const modelGridRef = useRef<HTMLDivElement>(null);
   const {
     trackRef: processTrackRef,
     active: activeProcessStep,
-    setActive: setActiveProcessStep,
     scrollToStage: scrollToProcessStep,
   } = useScrollStage(processSteps.length, 6.8);
   const {
@@ -130,6 +131,22 @@ export default function DeliverySections() {
     scrollToStage: scrollToCapabilityStage,
   } = useScrollStage(capabilities.length, 7.1);
   const [openMobileCapability, setOpenMobileCapability] = useState(0);
+  const [modelsRevealed, setModelsRevealed] = useState(false);
+
+  useEffect(() => {
+    const grid = modelGridRef.current;
+    if (!grid) return;
+    if (!("IntersectionObserver" in window)) return;
+
+    const observer = new IntersectionObserver(([entry]) => {
+      if (entry.isIntersecting) {
+        setModelsRevealed(true);
+        observer.disconnect();
+      }
+    }, { threshold: 0.12, rootMargin: "0px 0px -8% 0px" });
+    observer.observe(grid);
+    return () => observer.disconnect();
+  }, []);
 
   useEffect(() => {
     const rail = processRailRef.current;
@@ -141,30 +158,37 @@ export default function DeliverySections() {
     });
   }, [activeProcessStep]);
 
-  const selectProcessStep = (index: number) => {
-    setActiveProcessStep(index);
-    scrollToProcessStep(index);
-  };
+  const selectProcessStep = (index: number) => scrollToProcessStep(index);
 
   const onProcessPointerDown = (event: ReactPointerEvent<HTMLDivElement>) => {
     if (event.pointerType === "mouse" && event.button !== 0) return;
     const rail = processRailRef.current;
     if (!rail) return;
-    processDrag.current = { x: event.clientX, left: rail.scrollLeft, moved: false };
+    const captureTarget = event.target instanceof HTMLElement ? event.target : event.currentTarget;
+    processDrag.current = { x: event.clientX, left: rail.scrollLeft, moved: false, pointerId: event.pointerId, captureTarget };
+    captureTarget.setPointerCapture(event.pointerId);
   };
 
   const onProcessPointerMove = (event: ReactPointerEvent<HTMLDivElement>) => {
     const drag = processDrag.current;
     const rail = processRailRef.current;
-    if (!drag || !rail) return;
+    if (!drag || !rail || drag.pointerId !== event.pointerId) return;
     const delta = event.clientX - drag.x;
-    if (Math.abs(delta) > 5) drag.moved = true;
+    if (Math.abs(delta) > 5) {
+      drag.moved = true;
+      event.preventDefault();
+    }
     rail.scrollLeft = drag.left - delta;
   };
 
-  const onProcessPointerUp = () => {
+  const onProcessPointerUp = (event: ReactPointerEvent<HTMLDivElement>) => {
     const rail = processRailRef.current;
-    if (!rail || !processDrag.current?.moved) {
+    const drag = processDrag.current;
+    if (!drag || drag.pointerId !== event.pointerId) return;
+    if (drag.captureTarget.hasPointerCapture(event.pointerId)) {
+      drag.captureTarget.releasePointerCapture(event.pointerId);
+    }
+    if (!rail || !drag.moved) {
       processDrag.current = null;
       return;
     }
@@ -175,8 +199,10 @@ export default function DeliverySections() {
       const bestCenter = items[best].offsetLeft + items[best].offsetWidth / 2;
       return Math.abs(itemCenter - center) < Math.abs(bestCenter - center) ? index : best;
     }, 0);
-    setActiveProcessStep(closest);
+    suppressProcessClick.current = true;
+    window.setTimeout(() => { suppressProcessClick.current = false; }, 0);
     processDrag.current = null;
+    scrollToProcessStep(closest);
   };
 
   return (
@@ -188,7 +214,11 @@ export default function DeliverySections() {
         </div>
         <div className={styles.processTrack} ref={processTrackRef}>
           <div className={styles.processPin}>
-            <div className={styles.processOrb} aria-hidden="true" />
+            <div
+              className={styles.processOrb}
+              style={{ "--orbit-fill": `${12 + activeProcessStep * 58}deg` } as CSSProperties}
+              aria-hidden="true"
+            />
             <div
               className={styles.processRail}
               ref={processRailRef}
@@ -206,7 +236,15 @@ export default function DeliverySections() {
                   type="button"
                   aria-pressed={activeProcessStep === index}
                   aria-label={`Step ${index + 1}: ${step.title} ${step.accent.replace("& ", "and ")}`}
-                  onClick={() => selectProcessStep(index)}
+                  onClick={(event) => {
+                    if (suppressProcessClick.current) {
+                      event.preventDefault();
+                      event.stopPropagation();
+                      suppressProcessClick.current = false;
+                      return;
+                    }
+                    selectProcessStep(index);
+                  }}
                 >
                   <span className={styles.processNumber}>({String(index + 1).padStart(2, "0")})</span>
                   <span className={styles.processTitle}>{step.title}<br /><strong>{step.accent}</strong></span>
@@ -239,7 +277,7 @@ export default function DeliverySections() {
         <div className={styles.modelsMarquee} aria-hidden="true">
           <div><span>Your Next Project. Our Next Partnership.</span><span>Your Next Project. Our Next Partnership.</span></div>
         </div>
-        <div className={styles.modelGrid}>
+        <div ref={modelGridRef} className={`${styles.modelGrid} ${modelsRevealed ? styles.modelGridRevealed : ""}`}>
           <article className={`${styles.modelCard} ${styles.modelProject}`}>
             <div className={styles.modelMeta}><span className={styles.modelStatus} /> Plug Into Projects</div>
             <p className={styles.modelIntro}>Need support for a specific project? We integrate seamlessly with your team, ensuring clear communication, reliable delivery, and consistent quality.</p>
@@ -312,21 +350,42 @@ export default function DeliverySections() {
                 </button>
               ))}
             </div>
-            <article className={styles.capabilityCard} aria-live="polite">
-              <div className={styles.capabilityCardHead}>
-                <h3>{capabilities[activeCapabilityStage].title}</h3>
-                <span className={styles.capabilityArrow} aria-hidden="true">↘</span>
-              </div>
-              <span className={styles.capabilityIndex}>({String(activeCapabilityStage + 1).padStart(2, "0")})</span>
-              <div className={styles.capabilityCardBody}>
-                <p>{capabilities[activeCapabilityStage].copy}</p>
-                <ul>
-                  {capabilities[activeCapabilityStage].items.map((item) => <li key={item}>{item}</li>)}
-                </ul>
-              </div>
-            </article>
-            <div className={styles.capabilityBackCards} aria-hidden="true">
-              <span /><span /><span /><span />
+            <div
+              className={styles.capabilityCardStack}
+              style={{ "--cap-stack-peek": `${Math.min(activeCapabilityStage, 3) * 42}px` } as CSSProperties}
+            >
+              {capabilities
+                .slice(Math.max(0, activeCapabilityStage - 3), activeCapabilityStage)
+                .map((capability, stackIndex, stack) => (
+                  <div
+                    aria-hidden="true"
+                    className={styles.capabilityLayer}
+                    key={capability.title}
+                    style={{
+                      "--stack-offset": `${stackIndex * 42}px`,
+                      "--stack-index": stackIndex,
+                      "--layer-bg": stackIndex === stack.length - 1 ? "var(--lime)" : stackIndex === stack.length - 2 ? "#252525" : "var(--paper)",
+                      "--layer-fg": stackIndex === stack.length - 2 ? "var(--paper)" : "var(--ink)",
+                    } as CSSProperties}
+                  >
+                    <span>{capability.title}</span>
+                    <span>({String(Math.max(0, activeCapabilityStage - 3) + stackIndex + 1).padStart(2, "0")})</span>
+                    <span className={styles.capabilityLayerArrow} aria-hidden="true">↘</span>
+                  </div>
+                ))}
+              <article key={activeCapabilityStage} className={styles.capabilityCard} aria-live="polite">
+                <div className={styles.capabilityCardHead}>
+                  <h3>{capabilities[activeCapabilityStage].title}</h3>
+                  <span className={styles.capabilityArrow} aria-hidden="true">↘</span>
+                </div>
+                <span className={styles.capabilityIndex}>({String(activeCapabilityStage + 1).padStart(2, "0")})</span>
+                <div className={styles.capabilityCardBody}>
+                  <p>{capabilities[activeCapabilityStage].copy}</p>
+                  <ul>
+                    {capabilities[activeCapabilityStage].items.map((item) => <li key={item}>{item}</li>)}
+                  </ul>
+                </div>
+              </article>
             </div>
             <div className={styles.capabilityFootline}>
               <span>SCROLL TO EXPLORE</span>
@@ -340,16 +399,25 @@ export default function DeliverySections() {
           {capabilities.map((capability, index) => {
             const isOpen = openMobileCapability === index;
             return (
-              <article className={styles.capabilityMobileCard} key={capability.title}>
+              <article className={`${styles.capabilityMobileCard} ${isOpen ? styles.capabilityMobileCardOpen : ""}`} key={capability.title}>
                 <button
                   aria-expanded={isOpen}
+                  aria-controls={`capability-panel-${index}`}
                   className={isOpen ? styles.capabilityMobileOpen : ""}
                   onClick={() => setOpenMobileCapability(isOpen ? -1 : index)}
                   type="button"
                 >
-                  <span>{capability.title}</span><span>({String(index + 1).padStart(2, "0")})</span>
+                  <span>{capability.title}</span>
+                  <span>({String(index + 1).padStart(2, "0")})</span>
+                  <span aria-hidden="true">↘</span>
                 </button>
-                {isOpen && <div><p>{capability.copy}</p><ul>{capability.items.map((item) => <li key={item}>{item}</li>)}</ul></div>}
+                <div
+                  aria-hidden={!isOpen}
+                  className={`${styles.capabilityMobilePanel} ${isOpen ? styles.capabilityMobilePanelOpen : ""}`}
+                  id={`capability-panel-${index}`}
+                >
+                  <div><p>{capability.copy}</p><ul>{capability.items.map((item) => <li key={item}>{item}</li>)}</ul></div>
+                </div>
               </article>
             );
           })}

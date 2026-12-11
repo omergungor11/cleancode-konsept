@@ -39,11 +39,21 @@ export function SiteShell() {
       const currentY = window.scrollY;
       const movingDown = currentY > previousY + 3;
       const movingUp = currentY < previousY - 3;
-      if (currentY < 72 || movingUp) setHeaderHidden(false);
+      const footer = document.querySelector("footer");
+      const footerBounds = footer?.getBoundingClientRect();
+      const footerVisibleOnMobile =
+        window.innerWidth <= 640 &&
+        footerBounds !== undefined &&
+        footerBounds.top < window.innerHeight &&
+        footerBounds.bottom > 0;
+
+      if (footerVisibleOnMobile || (currentY >= 72 && !movingUp)) setHeaderHidden(true);
+      else if (currentY < 72 || movingUp) setHeaderHidden(false);
       else if (movingDown) setHeaderHidden(true);
       previousY = currentY;
     };
     window.addEventListener("scroll", updateHeader, { passive: true });
+    updateHeader();
     return () => window.removeEventListener("scroll", updateHeader);
   }, []);
 
