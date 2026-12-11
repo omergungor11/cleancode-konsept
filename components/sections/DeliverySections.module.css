@@ -1,0 +1,1116 @@
+.process,
+.models,
+.capabilities {
+  --lime: #b6f419;
+  --ink: #131313;
+  --paper: #f2f2ee;
+  --muted: #a6a6a2;
+  position: relative;
+  overflow: clip;
+  background: var(--ink);
+  color: var(--paper);
+}
+
+.eyebrow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  margin: 0;
+  color: var(--muted);
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.16em;
+  line-height: 1.4;
+  text-transform: uppercase;
+}
+
+.eyebrow span {
+  color: var(--paper);
+  white-space: nowrap;
+}
+
+/* Process: five scroll-controlled stages with a drag-friendly horizontal rail. */
+.process {
+  isolation: isolate;
+  padding-top: clamp(72px, 9vw, 150px);
+}
+
+.processIntro {
+  position: relative;
+  z-index: 2;
+  display: grid;
+  grid-template-columns: 1fr minmax(0, 2fr);
+  align-items: start;
+  gap: 32px;
+  padding: 0 clamp(24px, 6.5vw, 92px);
+}
+
+.processIntro h2 {
+  max-width: 920px;
+  margin: 0;
+  font-size: clamp(46px, 8.4vw, 118px);
+  font-weight: 400;
+  letter-spacing: -0.065em;
+  line-height: 0.91;
+  text-align: center;
+}
+
+.processIntro h2 span {
+  color: var(--paper);
+}
+
+.processTrack {
+  position: relative;
+  height: 680vh;
+  min-height: 4400px;
+  margin-top: -2vh;
+}
+
+.processPin {
+  position: sticky;
+  top: 0;
+  display: flex;
+  min-height: 100svh;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 65px 0 72px;
+}
+
+.processOrb {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: min(50vw, 690px);
+  aspect-ratio: 1;
+  border: 2px dashed rgb(244 244 241 / 66%);
+  border-radius: 50%;
+  transform: translate(-50%, -51%);
+  pointer-events: none;
+  animation: orbitTurn 72s linear infinite;
+}
+
+.processOrb::before {
+  position: absolute;
+  inset: -3px;
+  border: 2px solid transparent;
+  border-top-color: var(--paper);
+  border-radius: 50%;
+  content: "";
+  transform: rotate(32deg);
+}
+
+.processRail {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  width: 100%;
+  align-items: center;
+  gap: clamp(12px, 2vw, 28px);
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  padding: 24px max(16px, calc((100% - min(34vw, 460px)) / 2));
+  scroll-behavior: smooth;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+  cursor: grab;
+  touch-action: pan-y;
+  user-select: none;
+}
+
+.processRail::-webkit-scrollbar {
+  display: none;
+}
+
+.processRail:active {
+  cursor: grabbing;
+}
+
+.processStep {
+  position: relative;
+  display: flex;
+  flex: 0 0 min(34vw, 460px);
+  aspect-ratio: 1;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  padding: clamp(28px, 4vw, 58px);
+  border: 1px solid rgb(244 244 241 / 57%);
+  border-radius: 50%;
+  background: rgb(19 19 19 / 82%);
+  color: var(--paper);
+  text-align: center;
+  opacity: 0.55;
+  scroll-snap-align: center;
+  transition: border-color 0.45s ease, opacity 0.45s ease, transform 0.6s cubic-bezier(0.2, 0.75, 0.2, 1), background 0.45s ease;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.processStep:hover,
+.processStepActive {
+  border-color: var(--paper);
+  background: rgb(19 19 19 / 94%);
+  opacity: 1;
+}
+
+.processStep:hover {
+  transform: scale(0.98);
+}
+
+.processNumber {
+  display: block;
+  margin-bottom: 16px;
+  color: rgb(244 244 241 / 62%);
+  font-size: 14px;
+  letter-spacing: 0.02em;
+}
+
+.processTitle {
+  display: block;
+  font-size: clamp(26px, 2.25vw, 36px);
+  letter-spacing: -0.045em;
+  line-height: 1.1;
+}
+
+.processTitle strong {
+  color: var(--lime);
+  font-weight: 400;
+}
+
+.processCopy {
+  display: block;
+  max-width: 310px;
+  margin-top: 18px;
+  color: rgb(244 244 241 / 74%);
+  font-size: clamp(13px, 1.04vw, 16px);
+  line-height: 1.38;
+}
+
+.processControls {
+  position: absolute;
+  z-index: 3;
+  bottom: clamp(36px, 5vw, 72px);
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.processDot {
+  width: 7px;
+  height: 7px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: rgb(244 244 241 / 28%);
+  cursor: pointer;
+  transition: width 0.35s ease, background 0.35s ease;
+}
+
+.processDotActive {
+  width: 32px;
+  border-radius: 20px;
+  background: var(--lime);
+}
+
+.processCounter {
+  margin-left: 12px;
+  color: rgb(244 244 241 / 62%);
+  font-size: 11px;
+  letter-spacing: 0.12em;
+}
+
+@keyframes orbitTurn {
+  to { rotate: 360deg; }
+}
+
+/* Partnership cards. The third surface stays dark while the first two carry the color block rhythm. */
+.models {
+  padding: clamp(90px, 11vw, 174px) clamp(24px, 6.5vw, 92px) clamp(100px, 13vw, 192px);
+  scroll-margin-top: 60px;
+}
+
+.modelsHeader {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  grid-template-columns: minmax(140px, 0.7fr) minmax(0, 1.7fr);
+  align-items: start;
+  gap: 30px;
+  margin-bottom: clamp(54px, 8vw, 112px);
+}
+
+.modelsHeader h2 {
+  margin: 0;
+  font-size: clamp(48px, 8vw, 112px);
+  font-weight: 400;
+  letter-spacing: -0.065em;
+  line-height: 0.91;
+}
+
+.modelsHeader h2 span {
+  color: var(--lime);
+}
+
+.modelsMarquee {
+  overflow: hidden;
+  width: calc(100% + 2 * clamp(24px, 6.5vw, 92px));
+  margin: 0 calc(-1 * clamp(24px, 6.5vw, 92px)) 34px;
+  color: rgb(244 244 241 / 12%);
+  font-size: clamp(34px, 6vw, 82px);
+  letter-spacing: -0.06em;
+  line-height: 1;
+  white-space: nowrap;
+}
+
+.modelsMarquee div {
+  display: flex;
+  width: max-content;
+  animation: marquee 26s linear infinite;
+}
+
+.modelsMarquee span {
+  padding-right: 0.5em;
+}
+
+@keyframes marquee {
+  to { transform: translateX(-50%); }
+}
+
+.modelGrid {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  align-items: start;
+  gap: clamp(16px, 2vw, 30px);
+}
+
+.modelCard {
+  position: relative;
+  display: flex;
+  min-height: 620px;
+  flex-direction: column;
+  overflow: hidden;
+  padding: clamp(26px, 3vw, 42px);
+  border-radius: 4px;
+  transition: transform 0.7s cubic-bezier(0.2, 0.75, 0.2, 1);
+}
+
+.modelCard:hover {
+  transform: translateY(-10px);
+}
+
+.modelProject {
+  min-height: 705px;
+  background: var(--lime);
+  color: var(--ink);
+}
+
+.modelDedicated {
+  min-height: 650px;
+  margin-top: 50px;
+  background: var(--paper);
+  color: var(--ink);
+}
+
+.modelSupport {
+  min-height: 690px;
+  margin-top: 112px;
+  background: #242424;
+  color: var(--paper);
+}
+
+.modelMeta {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 13px;
+  letter-spacing: -0.015em;
+}
+
+.modelStatus {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: var(--lime);
+  box-shadow: 0 0 0 5px rgb(182 244 25 / 15%);
+}
+
+.modelProject .modelStatus {
+  background: var(--ink);
+  box-shadow: none;
+}
+
+.modelIntro {
+  max-width: 270px;
+  margin: 50px 0 auto;
+  color: rgb(19 19 19 / 70%);
+  font-size: clamp(15px, 1.3vw, 19px);
+  line-height: 1.34;
+}
+
+.modelSupport .modelIntro {
+  color: rgb(244 244 241 / 68%);
+}
+
+.modelDisplay {
+  margin: 50px 0 24px;
+  font-size: clamp(50px, 6.8vw, 96px);
+  font-weight: 500;
+  letter-spacing: -0.075em;
+  line-height: 0.83;
+}
+
+.modelDedicated .modelDisplay {
+  margin-top: auto;
+  font-size: clamp(54px, 6vw, 88px);
+}
+
+.modelSupport .modelDisplay {
+  margin-top: auto;
+  font-size: clamp(48px, 5.2vw, 74px);
+}
+
+.modelWordmark {
+  position: absolute;
+  top: 84px;
+  left: 34px;
+  color: rgb(19 19 19 / 74%);
+  font-size: 20px;
+  letter-spacing: -0.06em;
+}
+
+.modelTags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+  margin: 0 0 30px;
+  padding: 0;
+  list-style: none;
+}
+
+.modelTags li {
+  padding: 7px 10px;
+  border: 1px solid currentColor;
+  border-radius: 50px;
+  font-size: 11px;
+  line-height: 1;
+}
+
+.modelAction {
+  position: absolute;
+  right: 26px;
+  bottom: 26px;
+  display: flex;
+  width: 116px;
+  height: 116px;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  border-radius: 50%;
+  background: var(--ink);
+  color: var(--paper);
+  font-size: 13px;
+  line-height: 1.05;
+  text-align: center;
+  text-decoration: none;
+  transition: color 0.3s ease, background 0.3s ease, transform 0.4s ease;
+}
+
+.modelAction span:last-child {
+  font-size: 18px;
+}
+
+.modelAction:hover {
+  transform: scale(1.08) rotate(8deg);
+}
+
+.modelDedicated .modelAction {
+  background: var(--lime);
+  color: var(--ink);
+}
+
+.modelSupport .modelAction {
+  background: var(--lime);
+  color: var(--ink);
+}
+
+.supportGraphic {
+  position: relative;
+  display: grid;
+  width: min(100%, 280px);
+  aspect-ratio: 1;
+  place-content: center;
+  align-self: center;
+  margin: 42px auto 10px;
+  border: 1px solid rgb(244 244 241 / 24%);
+  border-radius: 50%;
+}
+
+.supportGraphic::before,
+.supportGraphic::after {
+  position: absolute;
+  inset: 17%;
+  border: 1px solid rgb(244 244 241 / 34%);
+  border-radius: 50%;
+  content: "";
+  animation: pulseRing 4s ease-in-out infinite alternate;
+}
+
+.supportGraphic::after {
+  inset: 34%;
+  animation-delay: 0.8s;
+}
+
+.supportGraphic span {
+  position: absolute;
+  top: 49%;
+  left: 49%;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: var(--lime);
+  transform: translate(-50%, -50%);
+  animation: drift 5.5s ease-in-out infinite alternate;
+}
+
+.supportGraphic span:nth-child(2) { animation-delay: 0.5s; }
+.supportGraphic span:nth-child(3) { animation-delay: 1s; }
+.supportGraphic span:nth-child(4) { animation-delay: 1.5s; }
+
+@keyframes pulseRing {
+  to { transform: scale(0.86); opacity: 0.4; }
+}
+
+@keyframes drift {
+  to { transform: translate(calc(-50% + 38px), calc(-50% - 34px)); }
+}
+
+/* Capability chapter: the active card changes as the pinned scene advances through the section. */
+.capabilities {
+  padding: clamp(96px, 12vw, 190px) clamp(24px, 6.5vw, 92px) 0;
+  scroll-margin-top: 60px;
+  background: #151515;
+}
+
+.capabilitiesHeader {
+  display: grid;
+  grid-template-columns: minmax(0, 1.4fr) minmax(300px, 0.8fr);
+  align-items: end;
+  gap: 42px 70px;
+  margin-bottom: clamp(64px, 9vw, 136px);
+}
+
+.capabilitiesHeader > .eyebrow {
+  grid-column: 1 / -1;
+}
+
+.capabilitiesHeader h2 {
+  margin: 0;
+  font-size: clamp(55px, 8.3vw, 120px);
+  font-weight: 400;
+  letter-spacing: -0.075em;
+  line-height: 0.88;
+}
+
+.capabilitiesHeader h2 span {
+  color: var(--lime);
+}
+
+.capabilitiesLead {
+  display: flex;
+  max-width: 520px;
+  flex-direction: column;
+  gap: 25px;
+  padding-bottom: 7px;
+}
+
+.capabilitiesLead p {
+  margin: 0;
+  color: rgb(244 244 241 / 74%);
+  font-size: clamp(16px, 1.45vw, 20px);
+  line-height: 1.45;
+}
+
+.capabilitiesLead a {
+  display: inline-flex;
+  align-items: center;
+  gap: 14px;
+  width: fit-content;
+  color: var(--lime);
+  font-size: 13px;
+  text-decoration: none;
+}
+
+.capabilitiesLead a span {
+  font-size: 19px;
+  transition: transform 0.3s ease;
+}
+
+.capabilitiesLead a:hover span {
+  transform: translate(3px, -3px);
+}
+
+.capabilityTrack {
+  position: relative;
+  height: 710vh;
+  min-height: 5100px;
+  margin: 0 calc(-1 * clamp(24px, 6.5vw, 92px));
+  padding-inline: clamp(24px, 3.35vw, 64px);
+}
+
+.capabilityPin {
+  position: sticky;
+  top: 0;
+  display: flex;
+  min-height: 100svh;
+  flex-direction: column;
+  justify-content: center;
+  padding: clamp(68px, 8vh, 108px) 0 clamp(55px, 7vh, 88px);
+}
+
+.capabilityTopline,
+.capabilityFootline {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  color: rgb(244 244 241 / 56%);
+  font-size: 10px;
+  letter-spacing: 0.16em;
+}
+
+.capabilityTopline {
+  margin-bottom: 22px;
+}
+
+.capabilityTopline > span:last-child {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 14px;
+  letter-spacing: 0.02em;
+}
+
+.capabilityTopline i {
+  width: 26px;
+  height: 1px;
+  background: rgb(244 244 241 / 40%);
+}
+
+.capabilityDesktopTabs {
+  display: grid;
+  grid-template-columns: repeat(8, minmax(0, 1fr));
+  gap: 5px;
+  margin-bottom: 15px;
+}
+
+.capabilityDesktopTabs button {
+  display: flex;
+  min-width: 0;
+  min-height: 44px;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 7px;
+  overflow: hidden;
+  padding: 8px 9px;
+  border: 1px solid rgb(244 244 241 / 20%);
+  border-radius: 3px;
+  background: transparent;
+  color: rgb(244 244 241 / 56%);
+  cursor: pointer;
+  font: inherit;
+  font-size: clamp(8px, 0.72vw, 11px);
+  line-height: 1.1;
+  text-align: left;
+  text-overflow: ellipsis;
+  transition: background 0.3s ease, border-color 0.3s ease, color 0.3s ease;
+}
+
+.capabilityDesktopTabs button > span {
+  font-size: 9px;
+  letter-spacing: 0.12em;
+}
+
+.capabilityDesktopTabs button:hover,
+.capabilityDesktopTabs .capabilityTabActive {
+  border-color: var(--lime);
+  background: var(--lime);
+  color: var(--ink);
+}
+
+.capabilityCard {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  min-height: min(58vh, 590px);
+  flex-direction: column;
+  overflow: hidden;
+  padding: clamp(28px, 4.2vw, 62px);
+  border: 1px solid rgb(244 244 241 / 10%);
+  border-radius: 18px;
+  background: #101010;
+  animation: cardEnter 0.55s cubic-bezier(0.2, 0.75, 0.2, 1) both;
+}
+
+.capabilityCard::after {
+  position: absolute;
+  top: -28%;
+  right: -6%;
+  width: 50vw;
+  height: 50vw;
+  border: 1px solid rgb(244 244 241 / 7%);
+  border-radius: 50%;
+  content: "";
+  pointer-events: none;
+}
+
+@keyframes cardEnter {
+  from { opacity: 0.4; transform: translateY(18px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.capabilityCardHead {
+  display: flex;
+  align-items: start;
+  justify-content: space-between;
+  gap: 30px;
+}
+
+.capabilityCardHead h3 {
+  max-width: 920px;
+  margin: 0;
+  font-size: clamp(36px, 6.2vw, 86px);
+  font-weight: 400;
+  letter-spacing: -0.07em;
+  line-height: 0.94;
+}
+
+.capabilityArrow {
+  flex: none;
+  color: var(--lime);
+  font-size: 30px;
+}
+
+.capabilityIndex {
+  position: absolute;
+  top: 42%;
+  right: clamp(28px, 4.2vw, 62px);
+  color: rgb(244 244 241 / 88%);
+  font-size: clamp(48px, 8vw, 108px);
+  letter-spacing: -0.08em;
+  line-height: 1;
+}
+
+.capabilityCardBody {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  grid-template-columns: minmax(250px, 0.75fr) minmax(0, 1.1fr);
+  align-items: end;
+  gap: 40px;
+  margin-top: auto;
+  padding-top: 50px;
+}
+
+.capabilityCardBody p {
+  max-width: 440px;
+  margin: 0;
+  color: rgb(244 244 241 / 66%);
+  font-size: clamp(15px, 1.25vw, 18px);
+  line-height: 1.45;
+}
+
+.capabilityCardBody ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+  max-width: 700px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.capabilityCardBody li {
+  padding: 8px 11px;
+  border: 1px solid rgb(244 244 241 / 38%);
+  border-radius: 40px;
+  color: var(--paper);
+  font-size: 12px;
+  line-height: 1;
+}
+
+.capabilityBackCards {
+  position: absolute;
+  z-index: 1;
+  top: 84px;
+  right: clamp(24px, 3vw, 50px);
+  left: clamp(24px, 3vw, 50px);
+  display: grid;
+  gap: 9px;
+  pointer-events: none;
+}
+
+.capabilityBackCards span {
+  display: block;
+  height: 14px;
+  border-radius: 9px;
+  background: var(--paper);
+  transform: skewX(-1deg);
+}
+
+.capabilityBackCards span:nth-child(2) { background: var(--lime); }
+.capabilityBackCards span:nth-child(3) { background: #252525; }
+.capabilityBackCards span:nth-child(4) { background: var(--lime); }
+
+.capabilityFootline {
+  gap: 20px;
+  margin-top: 22px;
+}
+
+.capabilityFootline > div {
+  height: 1px;
+  flex: 1;
+  overflow: hidden;
+  background: rgb(244 244 241 / 22%);
+}
+
+.capabilityFootline > div span {
+  display: block;
+  width: 100%;
+  height: 100%;
+  background: var(--lime);
+  transform-origin: left;
+  transition: transform 0.5s ease;
+}
+
+.capabilityMobileList {
+  display: none;
+}
+
+@media (max-width: 900px) {
+  .processIntro {
+    grid-template-columns: 1fr;
+    gap: 34px;
+  }
+
+  .processIntro h2 {
+    text-align: left;
+  }
+
+  .processOrb {
+    width: min(82vw, 540px);
+  }
+
+  .processStep {
+    flex-basis: min(70vw, 400px);
+  }
+
+  .processRail {
+    padding-inline: max(15px, calc((100% - min(70vw, 400px)) / 2));
+  }
+
+  .modelsHeader {
+    grid-template-columns: 1fr;
+    gap: 34px;
+  }
+
+  .modelGrid {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .modelSupport {
+    grid-column: 1 / -1;
+    min-height: 520px;
+    margin: 0;
+  }
+
+  .supportGraphic {
+    position: absolute;
+    top: 50px;
+    right: 35px;
+    width: min(36vw, 250px);
+  }
+
+  .capabilitiesHeader {
+    grid-template-columns: 1fr;
+    gap: 30px;
+  }
+
+  .capabilitiesHeader > .eyebrow {
+    grid-column: auto;
+  }
+
+  .capabilitiesLead {
+    max-width: 680px;
+  }
+
+  .capabilityDesktopTabs {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+
+  .capabilityCard {
+    min-height: 62vh;
+  }
+
+  .capabilityCardBody {
+    grid-template-columns: 1fr;
+    gap: 24px;
+  }
+
+  .capabilityIndex {
+    top: 36%;
+  }
+}
+
+@media (max-width: 600px) {
+  .process {
+    padding-top: 84px;
+  }
+
+  .processIntro {
+    padding-inline: 22px;
+  }
+
+  .processIntro h2 {
+    font-size: clamp(42px, 11vw, 62px);
+  }
+
+  .processTrack {
+    height: 500vh;
+    min-height: 3900px;
+    margin-top: 12px;
+  }
+
+  .processPin {
+    padding: 60px 0 75px;
+  }
+
+  .processOrb {
+    width: min(93vw, 360px);
+    border-width: 1px;
+  }
+
+  .processStep {
+    flex-basis: min(78vw, 330px);
+    padding: 30px 25px;
+    opacity: 0.32;
+  }
+
+  .processStepActive {
+    opacity: 1;
+  }
+
+  .processTitle {
+    font-size: 28px;
+  }
+
+  .processCopy {
+    max-width: 240px;
+    margin-top: 12px;
+    font-size: 13px;
+  }
+
+  .processControls {
+    bottom: 30px;
+  }
+
+  .models {
+    padding: 90px 20px 110px;
+  }
+
+  .modelsHeader {
+    margin-bottom: 55px;
+  }
+
+  .modelsHeader h2 {
+    font-size: clamp(45px, 12vw, 64px);
+  }
+
+  .modelsMarquee {
+    width: calc(100% + 40px);
+    margin: 0 -20px 24px;
+    font-size: 38px;
+  }
+
+  .modelGrid {
+    grid-template-columns: 1fr;
+    gap: 14px;
+  }
+
+  .modelCard,
+  .modelProject,
+  .modelDedicated,
+  .modelSupport {
+    min-height: 590px;
+    margin: 0;
+    padding: 24px;
+  }
+
+  .modelDedicated {
+    min-height: 620px;
+  }
+
+  .modelSupport {
+    min-height: 620px;
+  }
+
+  .modelIntro {
+    max-width: 250px;
+    margin-top: 48px;
+    font-size: 16px;
+  }
+
+  .modelDisplay {
+    font-size: clamp(56px, 17vw, 84px);
+  }
+
+  .modelDedicated .modelDisplay {
+    font-size: clamp(56px, 16vw, 80px);
+  }
+
+  .modelSupport .modelDisplay {
+    font-size: clamp(46px, 14vw, 70px);
+  }
+
+  .modelWordmark {
+    top: 72px;
+    left: 24px;
+  }
+
+  .modelAction {
+    right: 18px;
+    bottom: 18px;
+    width: 100px;
+    height: 100px;
+    font-size: 12px;
+  }
+
+  .supportGraphic {
+    top: 62px;
+    right: 25px;
+    width: 180px;
+  }
+
+  .modelSupport .modelIntro {
+    max-width: 100%;
+    margin-top: 32px;
+    padding-right: 42%;
+  }
+
+  .capabilities {
+    padding: 92px 20px 0;
+  }
+
+  .capabilitiesHeader {
+    gap: 26px;
+    margin-bottom: 48px;
+  }
+
+  .capabilitiesHeader h2 {
+    font-size: clamp(47px, 12vw, 66px);
+  }
+
+  .capabilitiesLead p {
+    font-size: 16px;
+  }
+
+  .capabilityTrack,
+  .capabilityDesktopTabs {
+    display: none;
+  }
+
+  .capabilityMobileList {
+    display: block;
+    padding-bottom: 92px;
+  }
+
+  .capabilityMobileCard {
+    border-top: 1px solid rgb(244 244 241 / 28%);
+  }
+
+  .capabilityMobileCard:last-child {
+    border-bottom: 1px solid rgb(244 244 241 / 28%);
+  }
+
+  .capabilityMobileCard > button {
+    display: flex;
+    width: 100%;
+    min-height: 82px;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    padding: 14px 0;
+    border: 0;
+    background: transparent;
+    color: var(--paper);
+    cursor: pointer;
+    font: inherit;
+    font-size: clamp(21px, 6.1vw, 30px);
+    letter-spacing: -0.05em;
+    line-height: 1;
+    text-align: left;
+  }
+
+  .capabilityMobileCard > button span:last-child {
+    flex: none;
+    color: var(--lime);
+    font-size: 13px;
+    letter-spacing: 0.02em;
+  }
+
+  .capabilityMobileOpen {
+    color: var(--lime) !important;
+  }
+
+  .capabilityMobileCard > div {
+    padding: 0 0 28px;
+    animation: cardEnter 0.35s ease both;
+  }
+
+  .capabilityMobileCard p {
+    max-width: 580px;
+    margin: 0 0 22px;
+    color: rgb(244 244 241 / 68%);
+    font-size: 15px;
+    line-height: 1.42;
+  }
+
+  .capabilityMobileCard ul {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 7px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .capabilityMobileCard li {
+    padding: 8px 10px;
+    border: 1px solid rgb(244 244 241 / 40%);
+    border-radius: 50px;
+    color: var(--paper);
+    font-size: 11px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .processOrb,
+  .modelsMarquee div,
+  .supportGraphic::before,
+  .supportGraphic::after,
+  .supportGraphic span {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+  }
+
+  .processRail,
+  .processStep,
+  .modelCard,
+  .modelAction,
+  .capabilityDesktopTabs button {
+    scroll-behavior: auto;
+    transition-duration: 0.01ms !important;
+  }
+}

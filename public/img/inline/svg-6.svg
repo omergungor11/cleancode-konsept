@@ -1,0 +1,5 @@
+<svg class="m-work__bg" width="1027" height="1027" viewBox="0 0 1027 1027" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false" style="translate: none; rotate: none; scale: none; transform-origin: 50% 50%; transform: rotate(-60deg) scale(0.7, 0.7); opacity: 0;">
+							<circle class="m-work__bg-track" cx="513.5" cy="513.5" r="506" stroke="white" stroke-dasharray="12 12" style="translate: none; rotate: none; scale: none; transform-origin: 0px 0px; opacity: 1;" data-svg-origin="513.5 513.5" transform="matrix(1,0,0,1,0,0)"></circle>
+							<circle class="m-work__bg-progress" data-work-bg-progress="" cx="513.5" cy="513.5" r="506" style="stroke-dasharray: 3179.29; opacity: 1; stroke-dashoffset: 3179px;"></circle>
+							<circle class="m-work__bg-fill" data-work-bg-fill="" cx="513.5" cy="513.5" r="506" stroke-width="0" style="opacity: 1;"></circle>
+						</svg>

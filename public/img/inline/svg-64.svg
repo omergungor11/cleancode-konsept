@@ -1,0 +1,13 @@
+<svg class="m-spark-mark" data-spark-mark="" viewBox="0 0 80 80" focusable="false" aria-hidden="true" style="translate: none; rotate: none; scale: none; transform: scale(13.961, 13.961);">
+				<g class="a-logo-mark" fill="none" stroke="currentColor" stroke-width="15" transform="translate(40,40) scale(0.3)">
+	<path d="M13,100 L13,71 A58,58 0 0 1 71,13 L100,13" style="stroke-dasharray: 151.119; stroke-dashoffset: 150px; stroke: rgb(58, 58, 58);"></path>
+	<path d="M13,-100 L13,-71 A58,58 0 0 0 71,-13 L100,-13" style="stroke-dasharray: 151.119; stroke-dashoffset: 150px; stroke: rgb(58, 58, 58);"></path>
+	<path d="M-13,100 L-13,71 A58,58 0 0 0 -71,13 L-100,13" style="stroke-dasharray: 151.119; stroke-dashoffset: 150px; stroke: rgb(58, 58, 58);"></path>
+	<path d="M-13,-100 L-13,-71 A58,58 0 0 1 -71,-13 L-100,-13" style="stroke-dasharray: 151.119; stroke-dashoffset: 150px; stroke: rgb(58, 58, 58);"></path>
+	<path d="M38,100 L38,71 A33,33 0 0 1 71,38 L100,38" style="stroke-dasharray: 111.844; stroke-dashoffset: 111px; stroke: rgb(58, 58, 58);"></path>
+	<path d="M38,-100 L38,-71 A33,33 0 0 0 71,-38 L100,-38" style="stroke-dasharray: 111.844; stroke-dashoffset: 111px; stroke: rgb(58, 58, 58);"></path>
+	<path d="M-38,100 L-38,71 A33,33 0 0 0 -71,38 L-100,38" style="stroke-dasharray: 111.844; stroke-dashoffset: 111px; stroke: rgb(58, 58, 58);"></path>
+	<path d="M-38,-100 L-38,-71 A33,33 0 0 1 -71,-38 L-100,-38" style="stroke-dasharray: 111.844; stroke-dashoffset: 111px; stroke: rgb(58, 58, 58);"></path>
+</g>
+
+			</svg>

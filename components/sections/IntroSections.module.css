@@ -1,0 +1,500 @@
+.hero {
+  position: relative;
+  min-height: max(864px, 100svh);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+  overflow: hidden;
+  padding: clamp(190px, 28vh, 245px) 5vw 0;
+  background: #131313;
+  isolation: isolate;
+}
+
+.heroGrain {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  opacity: 0.22;
+  background-image: radial-gradient(rgba(255, 255, 255, 0.18) 0.55px, transparent 0.7px);
+  background-size: 4px 4px;
+  mask-image: linear-gradient(to bottom, #000 0%, rgba(0, 0, 0, 0.1) 90%);
+}
+
+.heroContent {
+  width: min(100%, 1230px);
+  margin: 0 auto;
+  text-align: center;
+}
+
+.heroContent h1 {
+  max-width: 1220px;
+  margin: 0 auto;
+  font-size: clamp(3.1rem, 5.3vw, 4.85rem);
+  line-height: 1.055;
+  letter-spacing: -0.045em;
+  font-weight: 400;
+  text-wrap: balance;
+}
+
+.mobileTitle {
+  display: none;
+}
+
+.mobileBody {
+  display: none;
+}
+
+.heroContent p {
+  max-width: 730px;
+  margin: 28px auto 0;
+  color: rgba(255, 255, 255, 0.9);
+  font-size: clamp(1rem, 1.55vw, 1.28rem);
+  line-height: 1.34;
+  letter-spacing: -0.018em;
+}
+
+.heroActions {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 20px;
+  margin-top: 58px;
+}
+
+.primaryButton,
+.secondaryButton {
+  display: inline-flex;
+  min-width: 300px;
+  min-height: 64px;
+  align-items: center;
+  justify-content: center;
+  padding: 14px 26px;
+  border: 1px solid transparent;
+  border-radius: 999px;
+  font-size: 1.05rem;
+  letter-spacing: -0.015em;
+  text-align: center;
+  text-decoration: none;
+  transition: background-color 220ms ease, color 220ms ease, border-color 220ms ease, transform 220ms ease;
+}
+
+.primaryButton {
+  color: #111;
+  background: #b6f419;
+}
+
+.secondaryButton {
+  color: #f7f7f5;
+  border-color: rgba(255, 255, 255, 0.75);
+  background: rgba(19, 19, 19, 0.3);
+}
+
+.primaryButton:hover,
+.secondaryButton:hover {
+  transform: translateY(-3px);
+}
+
+.secondaryButton:hover {
+  color: #111;
+  background: #f5f5f2;
+  border-color: #f5f5f2;
+}
+
+.logoMarquee {
+  position: relative;
+  flex: 0 0 auto;
+  width: 100%;
+  height: 108px;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  mask-image: linear-gradient(90deg, transparent 0%, #000 8%, #000 92%, transparent 100%);
+}
+
+.logoTrack {
+  width: max-content;
+  display: flex;
+  align-items: center;
+  animation: client-marquee 54s linear infinite;
+}
+
+.logoMarquee:hover .logoTrack {
+  animation-play-state: paused;
+}
+
+.logoCell {
+  flex: 0 0 180px;
+  height: 76px;
+  display: grid;
+  place-items: center;
+  padding: 13px 24px;
+  border-right: 1px solid rgba(255, 255, 255, 0.14);
+}
+
+.logoCell img {
+  display: block;
+  width: 100%;
+  max-width: 132px;
+  height: 44px;
+  object-fit: contain;
+  filter: grayscale(1) brightness(0) invert(1);
+  opacity: 0.69;
+}
+
+.about {
+  position: relative;
+  min-height: 100svh;
+  display: grid;
+  place-items: center;
+  padding: clamp(96px, 11.5vw, 220px) max(5vw, 24px) clamp(48px, 5.75vw, 110px);
+  overflow: hidden;
+  background: #131313;
+  margin-top: 65px;
+}
+
+.about h2 {
+  position: relative;
+  z-index: 1;
+  width: min(100%, 1480px);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.06em;
+  margin: 0;
+  font-size: clamp(30px, 7.3vw, 140px);
+  font-weight: 500;
+  letter-spacing: -0.03em;
+  line-height: 1.08;
+  text-align: center;
+  text-wrap: balance;
+  perspective: 1200px;
+  transform-style: preserve-3d;
+}
+
+.aboutLine {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.22em;
+  color: #5a5a57;
+  transition: color 500ms ease, transform 500ms ease;
+  transform: translateY(0);
+  transform-origin: center;
+}
+
+.aboutLineActive {
+  color: #f2f2ee;
+  transform: translateY(-2px);
+}
+
+.aboutWord {
+  display: block;
+}
+
+.aboutChip {
+  position: relative;
+  display: block;
+  flex: 0 0 1.08em;
+  width: 1.08em;
+  height: 0.82em;
+  overflow: hidden;
+  border-radius: 0.2em;
+}
+
+.aboutChip img {
+  object-fit: cover;
+}
+
+.benefits {
+  position: relative;
+  height: 1210svh;
+  background: #131313;
+}
+
+.benefitsSticky {
+  position: sticky;
+  top: 0;
+  height: 100svh;
+  min-height: 620px;
+  overflow: hidden;
+  display: grid;
+  place-items: center;
+  isolation: isolate;
+}
+
+.benefitsTitleTrack {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  overflow: hidden;
+  white-space: nowrap;
+  z-index: -1;
+}
+
+.benefitsTitleTrack span {
+  display: block;
+  min-width: max-content;
+  color: rgba(255, 255, 255, 0.64);
+  font-size: clamp(4rem, 7.2vw, 6.8rem);
+  letter-spacing: -0.052em;
+  line-height: 1;
+  animation: benefit-title 34s linear infinite;
+}
+
+.benefitCard {
+  width: min(404px, calc(100vw - 38px));
+  height: min(524px, calc(100svh - 180px));
+  min-height: 432px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 28px 30px 29px;
+  overflow: hidden;
+  border-radius: 31px;
+  color: #111;
+  background: #b6f419;
+  box-shadow: 0 25px 80px rgba(0, 0, 0, 0.15);
+}
+
+.benefitTopline {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  color: rgba(17, 17, 17, 0.66);
+  font-size: 0.68rem;
+  letter-spacing: 0.13em;
+}
+
+.benefitNumber {
+  font-size: 0.8rem;
+  letter-spacing: 0;
+}
+
+.benefitNumber i {
+  font-style: normal;
+  opacity: 0.55;
+}
+
+.graphic {
+  width: 100%;
+  height: 190px;
+  overflow: visible;
+  fill: none;
+  stroke: #101010;
+  stroke-width: 2.1;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.benefitCopy h3 {
+  margin: 0 0 12px;
+  font-size: clamp(1.65rem, 2vw, 2.05rem);
+  font-weight: 500;
+  letter-spacing: -0.055em;
+  line-height: 1.02;
+  white-space: pre-line;
+}
+
+.benefitCopy p {
+  max-width: 345px;
+  margin: 0;
+  color: rgba(17, 17, 17, 0.74);
+  font-size: 0.97rem;
+  line-height: 1.38;
+  letter-spacing: -0.018em;
+}
+
+.benefitProgress {
+  position: absolute;
+  top: 50%;
+  right: 34px;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  transform: translateY(-50%);
+}
+
+.benefitProgress span {
+  width: 3px;
+  height: 22px;
+  border-radius: 4px;
+  background: rgba(255, 255, 255, 0.25);
+  transition: background-color 280ms ease, height 280ms ease;
+}
+
+.benefitProgress .progressActive {
+  height: 34px;
+  background: #b6f419;
+}
+
+.srOnly {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+@keyframes client-marquee {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+
+@keyframes benefit-title {
+  from { transform: translateX(0); }
+  to { transform: translateX(-45%); }
+}
+
+@media (max-width: 760px) {
+  .hero {
+    min-height: max(844px, 100svh);
+    padding: 20vh 16px 122px;
+  }
+
+  .heroContent h1 {
+    max-width: 380px;
+    font-size: clamp(1.9rem, 9.8vw, 2.4rem);
+    line-height: 1.045;
+    letter-spacing: -0.047em;
+  }
+
+  .desktopTitle {
+    display: none;
+  }
+
+  .mobileTitle {
+    display: block;
+    letter-spacing: -0.02em;
+  }
+
+  .desktopBody {
+    display: none;
+  }
+
+  .mobileBody {
+    display: block;
+  }
+
+  .heroContent p {
+    max-width: 360px;
+    margin-top: 32px;
+    font-size: 1.02rem;
+    line-height: 1.42;
+  }
+
+  .heroActions {
+    flex-direction: column;
+    gap: 20px;
+    margin-top: 60px;
+  }
+
+  .primaryButton,
+  .secondaryButton {
+    width: 100%;
+    min-width: 0;
+    min-height: 54px;
+    font-size: 0.93rem;
+  }
+
+  .logoMarquee {
+    height: 86px;
+  }
+
+  .logoCell {
+    flex-basis: 122px;
+    height: 58px;
+    padding: 10px 16px;
+  }
+
+  .logoCell img {
+    height: 35px;
+  }
+
+  .about {
+    min-height: 760px;
+    padding: 120px 22px 140px;
+    margin-top: 65px;
+  }
+
+  .about h2 {
+    font-size: clamp(30px, 7.3vw, 140px);
+    line-height: 1.08;
+  }
+
+  .benefits {
+  height: 1210svh;
+  }
+
+  .benefitsSticky {
+    min-height: 580px;
+  }
+
+  .benefitsTitleTrack span {
+    font-size: clamp(3.5rem, 13vw, 4.7rem);
+    animation-duration: 26s;
+  }
+
+  .benefitCard {
+    width: calc(100vw - 32px);
+    height: min(500px, 62svh);
+    min-height: 390px;
+    padding: 24px 23px 25px;
+    border-radius: 26px;
+  }
+
+  .graphic {
+    height: 150px;
+  }
+
+  .benefitCopy h3 {
+    font-size: 1.85rem;
+  }
+
+  .benefitCopy p {
+    font-size: 0.92rem;
+  }
+
+  .benefitProgress {
+    top: auto;
+    right: auto;
+    bottom: 32px;
+    left: 50%;
+    flex-direction: row;
+    transform: translateX(-50%);
+  }
+
+  .benefitProgress span {
+    width: 18px;
+    height: 3px;
+  }
+
+  .benefitProgress .progressActive {
+    width: 30px;
+    height: 3px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .logoTrack,
+  .benefitsTitleTrack span {
+    animation-play-state: paused;
+  }
+
+  .aboutLine,
+  .benefitProgress span {
+    transition: none;
+  }
+
+  .aboutLineActive {
+    transform: none;
+  }
+}

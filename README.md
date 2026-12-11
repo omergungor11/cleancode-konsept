@@ -1,36 +1,36 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Clleancode Konsept
 
-## Getting Started
+`partner.clleancode.com` sitesinin masaüstü ve mobil deneyimini yeniden oluşturan Next.js projesi.
 
-First, run the development server:
+## Çalıştırma
 
 ```bash
+npm install
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Geliştirme sunucusu varsayılan olarak [http://localhost:3000](http://localhost:3000) adresinde açılır.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+Üretim derlemesi ve sunucusu:
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+```bash
+npm run build
+npm run start
+```
 
-## Learn More
+## İçerik
 
-To learn more about Next.js, take a look at the following resources:
+- Tam genişlikli giriş alanı, istemci logoları ve kaydırmayla ilerleyen avantaj kartları
+- Sürüklenebilir süreç halkası ve işbirliği modelleri
+- Sabitlenmiş yetenek kartları; mobilde açılır listeler
+- Sürüklenebilir proje galerisi ve Mikkena örnek çalışması
+- Hareketli istatistikler, ülke haritası, açılır SSS, iletişim alanı ve alt bilgi
+- Yerel Zimula yazı tipleri ve referans siteden alınan görsel varlıklar
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## Teknik yapı
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+- Next.js App Router ve TypeScript
+- Framer Motion ve Lenis
+- CSS Modules
 
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Hareket azaltma tercihi sistem ayarlarından izlenir. Kaydırma, sürükleme, yatay proje galerisi, SSS ve mobil yetenek listeleri klavye ve dokunma etkileşimlerini destekler.

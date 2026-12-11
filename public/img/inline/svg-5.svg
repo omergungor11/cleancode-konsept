@@ -1,0 +1,30 @@
+<svg class="m-partner-web" viewBox="40 120 420 270" fill="none" xmlns="http://www.w3.org/2000/svg" role="presentation" focusable="false">
+									<g class="m-partner-web__spokes">
+										<path d="M271 231C320 215 350 153 390 153"></path>
+										<path d="M279 250C330 240 350 223 390 223"></path>
+										<path d="M279 276C330 286 350 303 390 303"></path>
+										<path d="M271 295C320 311 350 373 390 373"></path>
+									</g>
+	
+									<g class="m-partner-web__ends">
+										<circle class="m-partner-web__node" cx="400" cy="153" r="7"></circle>
+										<circle class="m-partner-web__node" cx="400" cy="223" r="7"></circle>
+										<circle class="m-partner-web__node" cx="400" cy="303" r="7"></circle>
+										<circle class="m-partner-web__node" cx="400" cy="373" r="7"></circle>
+									</g>
+	
+									<text class="m-partner-web__label" x="400" y="136" text-anchor="middle">STRATEGY</text>
+									<text class="m-partner-web__label" x="400" y="206" text-anchor="middle">DESIGN</text>
+									<text class="m-partner-web__label" x="400" y="286" text-anchor="middle">DEV</text>
+									<text class="m-partner-web__label" x="400" y="356" text-anchor="middle">QA</text>
+	
+									<path class="m-partner-web__line" d="M106 263H156"></path>
+	
+									<circle class="m-partner-web__ring" cx="218" cy="263" r="62"></circle>
+									<circle class="m-partner-web__hub" cx="218" cy="263" r="48"></circle>
+									<text class="m-partner-web__hub-a" x="218" y="258" text-anchor="middle">One</text>
+									<text class="m-partner-web__hub-b" x="218" y="279" text-anchor="middle">contact</text>
+	
+									<circle class="m-partner-web__you" cx="72" cy="263" r="32"></circle>
+									<text class="m-partner-web__you-t" x="72" y="270" text-anchor="middle">You</text>
+								</svg>

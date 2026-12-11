@@ -1,0 +1,6 @@
+<svg class="m-arc-heading__svg" viewBox="0 0 1000 190" preserveAspectRatio="xMidYMid meet" focusable="false">
+				<path id="digital-team-arc" class="m-arc-heading__path" fill="none" d="M -1000 576 A 2600 2600 0 0 1 2000 576"></path>
+				<text class="m-arc-heading__text">
+					<textPath href="#digital-team-arc" startOffset="2142.1" data-arc-path="">Designed for Different Teams. Built Around the Same Standard.</textPath>
+				</text>
+			</svg>

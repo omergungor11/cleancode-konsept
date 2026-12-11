@@ -1,0 +1,15 @@
+<svg class="m-partner-ring" viewBox="0 0 300 236" fill="none" xmlns="http://www.w3.org/2000/svg" role="presentation" focusable="false">
+	
+									<g class="m-partner-ring__arcs">
+										<circle class="m-partner-ring__arc m-partner-ring__arc--qa" cx="150" cy="104" r="70" transform="rotate(-80 150 104)"></circle>
+										<circle class="m-partner-ring__arc m-partner-ring__arc--test" cx="150" cy="104" r="70" transform="rotate(40 150 104)"></circle>
+										<circle class="m-partner-ring__arc m-partner-ring__arc--hand" cx="150" cy="104" r="70" transform="rotate(160 150 104)"></circle>
+									</g>
+	
+									<circle class="m-partner-ring__disc" cx="150" cy="104" r="30"></circle>
+									<path class="m-partner-ring__tick" d="M138 104l8.5 9 17.5-20"></path>
+	
+									<text class="m-partner-ring__label" x="68" y="56" text-anchor="end">HANDOFF</text>
+									<text class="m-partner-ring__label" x="232" y="56" text-anchor="start">QA</text>
+									<text class="m-partner-ring__label" x="150" y="210" text-anchor="middle">TESTING</text>
+								</svg>
